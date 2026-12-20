@@ -1,0 +1,338 @@
+{
+  "blocks": [
+    "service-areas",
+    "reviews",
+    "faq",
+    "financing",
+    "emergency",
+    "gallery",
+    "brands",
+    "specials",
+    "plans",
+    "careers",
+    "announcement"
+  ],
+  "theme": {
+    "fonts": "jakarta-inter",
+    "colors": {
+      "brand": "#1d6a86",
+      "dark": "#0e2a36",
+      "action": "#b8461d",
+      "soft": "#e8f3f6",
+      "mist": "#f5f8f9",
+      "ink": "#14252c",
+      "highlight": "#f2b51d"
+    }
+  },
+  "business": {
+    "name": "Harborline Plumbing",
+    "legalName": "Harborline Plumbing LLC",
+    "schemaType": "Plumber",
+    "contactName": "Maria",
+    "phone": "(555) 010-0142",
+    "phoneE164": "+15550100142",
+    "textable": true,
+    "email": "office@example.com",
+    "url": "https://harborline.example.com",
+    "baseCity": "Bayview",
+    "region": "FL",
+    "serviceAreaLabel": "Bayview and the North Harbor coast",
+    "since": 2011,
+    "license": {
+      "label": "State plumbing license",
+      "number": "[[ASK: plumbing license number]]"
+    },
+    "hours": "24/7",
+    "logo": null,
+    "googleReviewsUrl": null,
+    "freeEstimates": true
+  },
+  "seo": {
+    "title": "Harborline Plumbing | 24/7 Plumber in Bayview",
+    "description": "Family-run plumbing repair, water heaters and drain cleaning in Bayview and the North Harbor coast. Call or text (555) 010-0142, day or night."
+  },
+  "home": {
+    "badge": "Open 24/7 · Serving the North Harbor coast",
+    "headline": "Leak at midnight?",
+    "headlineAccent": "We pick up.",
+    "intro": "Call or text Maria and a licensed plumber is on the way. Clear prices before any work starts, and no upselling.",
+    "highlights": [
+      "24/7 emergency service",
+      "Upfront prices",
+      "Licensed & insured",
+      "Family run since 2011"
+    ],
+    "image": null,
+    "imageAlt": "",
+    "aboutTitle": "A small team that answers its own phone",
+    "aboutText": "Harborline is a family-run plumbing company in Bayview. When you call, you talk to the people who do the work."
+  },
+  "promises": [
+    {
+      "title": "A real person answers",
+      "body": "Call or text and you reach the team, not a call center."
+    },
+    {
+      "title": "Open 24/7",
+      "body": "Burst pipes and backed-up drains don't wait for business hours."
+    },
+    {
+      "title": "Price before work",
+      "body": "You hear the price and agree to it before anything is started."
+    },
+    {
+      "title": "Clean, careful work",
+      "body": "Shoe covers, drop cloths, and we leave the space as we found it."
+    }
+  ],
+  "services": [
+    {
+      "slug": "leak-repair",
+      "name": "Leak & Pipe Repair",
+      "short": "Fast repair for leaking, burst and noisy pipes, day or night.",
+      "intro": "A small leak can turn into a big repair bill. We find the source, explain the fix in plain language and repair it properly.",
+      "includes": [
+        "Emergency leak and burst-pipe repair",
+        "Slab and wall leak detection",
+        "Repiping of old supply lines",
+        "A clear price before work starts"
+      ],
+      "signs": [
+        "Water stains on ceilings or walls",
+        "Hissing behind a wall",
+        "A water bill that jumped",
+        "Low water pressure"
+      ],
+      "image": null,
+      "imageAlt": ""
+    },
+    {
+      "slug": "water-heaters",
+      "name": "Water Heaters",
+      "short": "Tank and tankless water heater repair, replacement and installation.",
+      "intro": "No hot water? We repair what can be repaired and help you choose the right replacement when it can't.",
+      "includes": [
+        "Tank and tankless repair",
+        "Same-week replacement",
+        "Sizing help for your household",
+        "Removal of the old unit"
+      ],
+      "image": null,
+      "imageAlt": ""
+    },
+    {
+      "slug": "drain-cleaning",
+      "name": "Drain Cleaning",
+      "short": "Kitchen, bath and main-line drains cleared and camera-inspected.",
+      "intro": "Slow or backed-up drains are cleared at the cause, with a camera look at the line when it keeps coming back.",
+      "includes": [
+        "Kitchen and bathroom drains",
+        "Main sewer line clearing",
+        "Camera inspection",
+        "Advice on preventing repeat clogs"
+      ],
+      "image": null,
+      "imageAlt": ""
+    },
+    {
+      "slug": "fixtures",
+      "name": "Fixtures & Remodels",
+      "short": "Faucets, toilets, showers and remodel plumbing done right.",
+      "intro": "From a new faucet to the plumbing for a full bathroom remodel, we install fixtures cleanly and to code.",
+      "includes": [
+        "Faucet, sink and toilet installation",
+        "Shower and tub valves",
+        "Remodel rough-in and finish plumbing",
+        "Garbage disposals"
+      ],
+      "image": null,
+      "imageAlt": ""
+    }
+  ],
+  "about": {
+    "title": "A family plumbing company that answers its own phone",
+    "intro": "Harborline Plumbing is a family-run company based in Bayview, serving the North Harbor coast.",
+    "paragraphs": [
+      "When something leaks, you can call or text us directly, day or night. We come out, find the real cause and explain it in plain language. You hear the price before any work starts.",
+      "We would rather repair what you have than sell you something new you don't need. When a replacement does make sense, we help you pick the right one and install it properly."
+    ],
+    "facts": [
+      "Family owned and operated",
+      "In business since 2011",
+      "Licensed and insured",
+      "24/7 emergency service",
+      "Homes and small businesses"
+    ],
+    "images": []
+  },
+  "contact": {
+    "intro": "The fastest way to get help is to call or text. For non-urgent work and estimates, you can also use the form.",
+    "formInbox": "office@example.com",
+    "needs": [
+      {
+        "label": "Leak or burst pipe (urgent)",
+        "urgent": true
+      },
+      {
+        "label": "No hot water"
+      },
+      {
+        "label": "Clogged drain"
+      },
+      {
+        "label": "Fixture or remodel estimate"
+      },
+      {
+        "label": "Something else"
+      }
+    ]
+  },
+  "areasIntro": "We are based in Bayview and cover the North Harbor coast. Not sure if you're in range? Call or text us.",
+  "areas": [
+    {
+      "slug": "bayview",
+      "name": "Bayview",
+      "intro": "Our home base. Most Bayview calls get a same-day visit."
+    },
+    {
+      "slug": "north-harbor",
+      "name": "North Harbor"
+    },
+    {
+      "slug": "port-carver",
+      "name": "Port Carver"
+    },
+    {
+      "slug": "elm-ridge",
+      "name": "Elm Ridge"
+    },
+    {
+      "slug": "cedar-point",
+      "name": "Cedar Point"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Example Customer A",
+      "date": "2026",
+      "source": "Demo",
+      "topic": "Leak repair",
+      "text": "Demo review: called at 11pm with water coming through the ceiling. Someone answered, came out within the hour and fixed it for the price they quoted."
+    },
+    {
+      "name": "Example Customer B",
+      "date": "2026",
+      "source": "Demo",
+      "topic": "Water heater",
+      "text": "Demo review: our water heater died on a Sunday. They explained the options without pushing the most expensive one, and we had hot water that evening."
+    },
+    {
+      "name": "Example Customer C",
+      "date": "2025",
+      "source": "Demo",
+      "text": "Demo review: tidy, on time and fairly priced. They put down drop cloths and cleaned up after themselves."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you charge extra at night or on weekends?",
+      "a": "Demo answer: after-hours visits have a separate call-out fee, and we tell you what it is on the phone before we come."
+    },
+    {
+      "q": "Do you give estimates before starting?",
+      "a": "Yes. You hear the price and agree to it before any work starts."
+    },
+    {
+      "q": "Which areas do you cover?",
+      "a": "Bayview and the North Harbor coast. Call or text if you're not sure you're in range."
+    }
+  ],
+  "financing": {
+    "intro": "Financing is available on larger jobs like water heater replacement and repiping.",
+    "points": [
+      "Ask about financing when you call",
+      "Applying does not commit you to the work"
+    ],
+    "applyUrl": null
+  },
+  "emergency": {
+    "text": "Burst pipe or no water? Call now, we answer 24/7."
+  },
+  "gallery": [
+    {
+      "src": "/images/demo-gallery-1.svg",
+      "alt": "Demo placeholder image",
+      "caption": "Demo placeholder: replace with real job photos."
+    },
+    {
+      "src": "/images/demo-gallery-2.svg",
+      "alt": "Demo placeholder image",
+      "caption": "Demo placeholder: replace with real job photos."
+    }
+  ],
+  "brands": [
+    {
+      "name": "Example Brand One",
+      "note": "Demo entry: water heaters installed and serviced."
+    },
+    {
+      "name": "Example Brand Two",
+      "note": "Demo entry: tankless systems repaired and replaced."
+    }
+  ],
+  "specials": [
+    {
+      "title": "Demo: $50 off drain cleaning",
+      "body": "Demo special for the starter. Mention it when you call.",
+      "ends": "2099-12-31",
+      "terms": "Demo terms: one per household."
+    },
+    {
+      "title": "Demo: expired offer",
+      "body": "This one has ended, so it must not appear anywhere.",
+      "ends": "2020-01-01"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Demo Basic plan",
+      "price": null,
+      "includes": [
+        "Yearly plumbing check-up",
+        "Water heater flush"
+      ],
+      "note": "Demo plan: prices given on request."
+    },
+    {
+      "name": "Demo Plus plan",
+      "price": null,
+      "includes": [
+        "Everything in Basic",
+        "Priority scheduling",
+        "Drain camera check"
+      ]
+    }
+  ],
+  "careers": {
+    "intro": "We are a small team and occasionally hire licensed plumbers and apprentices.",
+    "roles": [
+      {
+        "title": "Demo: Licensed plumber",
+        "type": "Full time",
+        "body": "Demo role description."
+      }
+    ],
+    "applyEmail": "office@example.com"
+  },
+  "announcement": {
+    "text": "Demo notice: holiday hours apply this week.",
+    "href": null,
+    "ends": "2099-12-31"
+  },
+  "redirects": [
+    [
+      "/old-services-page",
+      "/services"
+    ]
+  ]
+}

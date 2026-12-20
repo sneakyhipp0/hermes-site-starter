@@ -1,0 +1,134 @@
+{
+  "blocks": [],
+  "theme": {
+    "fonts": "barlow",
+    "colors": {
+      "brand": "#2f5d2f",
+      "dark": "#1d2b1d",
+      "action": "#a8430f",
+      "soft": "#eef4ea",
+      "mist": "#f6f8f4",
+      "ink": "#1e261e",
+      "highlight": "#e8b923"
+    },
+    "look": {
+      "header": "bar",
+      "hero": "band",
+      "cards": "outlined",
+      "corners": "sharp",
+      "sections": "bands",
+      "headings": "caps"
+    }
+  },
+  "business": {
+    "name": "Greenfield Lawn Care",
+    "legalName": "Greenfield Lawn Care LLC",
+    "schemaType": "LocalBusiness",
+    "contactName": null,
+    "phone": "(555) 010-0177",
+    "phoneE164": "+15550100177",
+    "textable": false,
+    "email": "hello@example.com",
+    "url": "https://greenfield.example.com",
+    "baseCity": "Elm Ridge",
+    "region": "FL",
+    "serviceAreaLabel": "Elm Ridge and nearby neighborhoods",
+    "since": null,
+    "license": null,
+    "hours": "Mon–Sat, 7am–6pm",
+    "logo": null,
+    "googleReviewsUrl": null,
+    "freeEstimates": false
+  },
+  "seo": {
+    "title": "Greenfield Lawn Care | Lawn Mowing in Elm Ridge (demo)",
+    "description": "Demo site: weekly lawn mowing, edging and hedge trimming in Elm Ridge. Call (555) 010-0177."
+  },
+  "home": {
+    "badge": "Demo base-only site",
+    "headline": "A tidy lawn,",
+    "headlineAccent": "every week.",
+    "intro": "Weekly and every-other-week mowing, edging and hedge trimming in Elm Ridge. Call to get on the schedule.",
+    "highlights": [
+      "Weekly or every-other-week visits",
+      "Mowing, edging and blowing",
+      "Hedge trimming on request"
+    ],
+    "image": null,
+    "imageAlt": "",
+    "aboutTitle": "Local lawn care, on a regular schedule",
+    "aboutText": "Greenfield Lawn Care keeps lawns in Elm Ridge mowed, edged and tidy on a set weekly or every-other-week schedule."
+  },
+  "promises": [
+    {
+      "title": "A set schedule",
+      "body": "Your visit day stays the same, so you know when we're coming."
+    },
+    {
+      "title": "Clean edges",
+      "body": "Every visit includes edging along walks and drives, and we blow off the clippings."
+    },
+    {
+      "title": "[[ASK: third promise the owner wants to make]]",
+      "body": "[[ASK: what that promise means for customers]]"
+    }
+  ],
+  "services": [
+    {
+      "slug": "lawn-mowing",
+      "name": "Lawn Mowing",
+      "short": "Weekly or every-other-week mowing, edging and blowing.",
+      "intro": "Regular mowing keeps a lawn healthy and tidy. Each visit includes mowing, edging along hard surfaces and blowing off clippings.",
+      "includes": [
+        "Mowing at the right height for the season",
+        "Edging along walks and drives",
+        "Clippings blown off hard surfaces"
+      ],
+      "image": null,
+      "imageAlt": ""
+    },
+    {
+      "slug": "hedge-trimming",
+      "name": "Hedge Trimming",
+      "short": "Hedges and shrubs shaped and cleaned up.",
+      "intro": "Hedges and shrubs trimmed to shape, with the cuttings cleared away.",
+      "includes": [
+        "Hedge and shrub shaping",
+        "Cuttings cleared away"
+      ],
+      "image": null,
+      "imageAlt": ""
+    }
+  ],
+  "about": {
+    "title": "About Greenfield Lawn Care",
+    "intro": "A local lawn care company serving Elm Ridge and nearby neighborhoods.",
+    "paragraphs": [
+      "We mow, edge and trim on a set schedule, so your lawn looks the same every week."
+    ],
+    "facts": [
+      "Based in Elm Ridge",
+      "Weekly and every-other-week schedules"
+    ],
+    "images": []
+  },
+  "contact": {
+    "intro": "Call to get on the schedule, or send a request and we'll call you back.",
+    "formInbox": "hello@example.com",
+    "needs": [
+      {
+        "label": "Weekly mowing"
+      },
+      {
+        "label": "Every-other-week mowing"
+      },
+      {
+        "label": "Hedge trimming"
+      },
+      {
+        "label": "Something else"
+      }
+    ]
+  },
+  "redirects": []
+}

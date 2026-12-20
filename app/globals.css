@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design dials (theme.look), set as data attributes on <html> by app/layout.tsx. */
+:root, [data-corners='round'] { --r-1: .375rem; --r-2: .75rem; --r-3: 1rem; --r-4: 1.75rem; --r-pill: 9999px; }
+[data-corners='soft'] { --r-1: .25rem; --r-2: .375rem; --r-3: .5rem; --r-4: .75rem; --r-pill: .5rem; }
+[data-corners='sharp'] { --r-1: 0; --r-2: 2px; --r-3: 2px; --r-4: 4px; --r-pill: 2px; }
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-dark; text-wrap: balance; }
+  [data-headings='caps'] :is(h1, h2) { text-transform: uppercase; letter-spacing: 0.01em; }
+  [data-headings='caps'] h3 { letter-spacing: 0; }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-soft text-dark; }
+  :focus-visible { outline: 3px solid rgb(var(--c-dark)); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-radius: 4px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-brand; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-colors duration-150; }
+  .btn-action { @apply btn bg-action text-white hover:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.14)]; }
+  .btn-brand { @apply btn bg-brand text-white hover:shadow-[inset_0_0_0_999px_rgb(0_0_0/0.14)]; }
+  .btn-ghost { @apply btn border-2 border-brand/25 bg-paper text-brand hover:border-brand hover:bg-soft; }
+  /* Hover darkens (never lightens), so white text keeps its contrast on dark, brand and photo backgrounds. */
+  .btn-ghost-light { @apply btn border-2 border-white/40 text-white hover:border-white hover:bg-black/25; }
+  .card { @apply rounded-2xl bg-paper shadow-card ring-1 ring-dark/5; }
+  [data-cards='outlined'] .card { @apply shadow-none ring-0 border-2 border-dark/10; }
+  [data-cards='flat'] .card { @apply bg-mist shadow-none ring-0; }
+  [data-cards='flat'] .sec-alt .card { @apply bg-paper; }
+  /* Alternate sections: mist bands, tinted (soft) bands, or the page colour with a divider. */
+  .sec-alt { @apply bg-mist; }
+  [data-sections='tinted'] .sec-alt { @apply bg-soft; }
+  [data-sections='clean'] .sec-alt { @apply border-y border-dark/10 bg-paper; }
+  .prose-site p { @apply mb-4 leading-relaxed text-ink/85; }
+}
+
+/* Big headlines (theme.look.type = large). After the utilities, so these sizes win. */
+[data-type='large'] h1 { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; }
+[data-type='large'] main h2:is(.text-3xl, .text-4xl) { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); line-height: 1.06; letter-spacing: -0.02em; }
+[data-type='large'][data-headings='caps'] :is(h1, h2) { letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

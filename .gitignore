@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+.env
+.env*.local
+
+# Generated locally (next dev); Site Studio never commits these
+AGENTS.md
+
+# Site Studio remix undo point (local only)
+.remix-undo.json
+
+# Site Studio working copies (Rebuild to match)
+.studio/
