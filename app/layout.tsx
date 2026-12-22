@@ -4,7 +4,9 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Logo from '@/components/Logo';
 import { body, display } from '@/lib/fonts';
-import { business, companyNav, content, has, licenseText, live, look, mainNav, phoneHref, themeVars } from '@/lib/site';
+import { business, companyNav, content, has, licenseText, live, look, mainNav, phoneHref, themeVars, socialLinks } from '@/lib/site';
+import { Analytics } from '@vercel/analytics/next';
+import CallTracker from '@/components/CallTracker';
 import './globals.css';
 
 // Rebuild pages hourly so dated items (specials, announcements) drop off on their own.
@@ -41,6 +43,7 @@ const jsonLd = {
     : b.serviceAreaLabel,
   ...(b.hours === '24/7' ? { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: '00:00', closes: '23:59' } } : {}),
   knowsAbout: content.services.map(s => s.name),
+  ...(socialLinks().length ? { sameAs: socialLinks().map(([, u]) => u) } : {}),
   ...(b.license ? { hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: `${b.license.label} ${b.license.number}` } } : {}),
 };
 
@@ -63,6 +66,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CallBar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+        <Analytics />
+        <CallTracker />
       </body>
     </html>
   );

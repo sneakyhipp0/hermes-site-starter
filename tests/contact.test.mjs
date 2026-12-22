@@ -135,3 +135,24 @@ test('allowed origins: the site with and without www, and Vercel addresses', asy
   const res = await h(post('https://demo-git-main-team.vercel.app/api/contact', good));
   assert.equal(res.status, 200);
 });
+
+test('message line breaks survive Windows, old Mac and Unix endings', () => {
+  const m = validate({ ...good, message: 'Line one\r\nLine two\rLine three\n  Line four\u0007' }, NEEDS).value.message;
+  assert.equal(m, 'Line one\nLine two\nLine three\nLine four');
+});
+
+test('onSent runs only after a real send, and its errors never fail the request', async () => {
+  const seen = [];
+  const h = createContactHandler({ ...opts, env: { SMTP_USER: 'u', SMTP_PASS: 'p' }, send: async () => {}, onSent: async req => { seen.push(req.url); } });
+  assert.equal((await h(post('https://demo.example.com/api/contact', good))).status, 200);
+  assert.equal((await h(post('https://demo.example.com/api/contact', { ...good, website: 'http://spam.example' }))).status, 200);
+  assert.deepEqual(seen, ['https://demo.example.com/api/contact']);
+  const preview = createContactHandler({ ...opts, env: {}, onSent: async () => { seen.push('preview'); } });
+  assert.equal((await preview(post('http://127.0.0.1:4471/api/contact', good))).status, 200);
+  const failing = createContactHandler({ ...opts, env: { SMTP_USER: 'u', SMTP_PASS: 'p' }, send: async () => { throw new Error('down'); }, onSent: async () => { seen.push('failed'); } });
+  const orig = console.error; console.error = () => {};
+  try { assert.equal((await failing(post('https://demo.example.com/api/contact', good))).status, 502); } finally { console.error = orig; }
+  const throwing = createContactHandler({ ...opts, env: { SMTP_USER: 'u', SMTP_PASS: 'p' }, send: async () => {}, onSent: async () => { throw new Error('analytics down'); } });
+  assert.equal((await throwing(post('https://demo.example.com/api/contact', good))).status, 200);
+  assert.deepEqual(seen, ['https://demo.example.com/api/contact']);
+});

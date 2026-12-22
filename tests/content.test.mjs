@@ -126,3 +126,29 @@ test('brand links on pale backgrounds are checked (Codex review 4)', () => {
   Object.assign(bad.theme.colors, { brand: '#4a7f95', soft: '#bcc9cc' });
   assert.match(checkContent(bad).errors.join('\n'), /links and hover states on soft backgrounds/);
 });
+
+test('blog posts are checked: slugs, dates and required words', () => {
+  const c = structuredClone(content);
+  c.posts = [
+    { slug: 'Good Post', title: 'T', date: '2026-01-01', description: 'D', body: 'B' },
+    { slug: 'dup', title: 'T', date: 'soon', description: 'D', body: 'B' },
+    { slug: 'dup', title: '', date: '2026-01-01', description: 'D', body: 'B' },
+  ];
+  const errs = checkContent(c).errors.join('\n');
+  assert.match(errs, /posts\[0\]\.slug must be lowercase/);
+  assert.match(errs, /posts\[1\]\.date must be a date/);
+  assert.match(errs, /posts\[2\]\.slug "dup" is used twice/);
+  assert.match(errs, /posts\[2\]\.title is required/);
+  c.blocks = c.blocks.filter(b => b !== 'blog');
+  assert.ok(!checkContent(c).errors.some(e => e.startsWith('posts')), 'a switched-off blog is not checked');
+});
+
+test('social profiles must be https addresses on each network\'s own site', () => {
+  const c = structuredClone(content);
+  c.business.social = { facebook: 'https://www.facebook.com/ok', instagram: 'https://evil.example/x', tiktok: 'http://www.tiktok.com/@x', myspace: 'https://myspace.com/x' };
+  const errs = checkContent(c).errors.join('\n');
+  assert.ok(!/business\.social\.facebook/.test(errs));
+  assert.match(errs, /business\.social\.instagram must be an https address on instagram\.com/);
+  assert.match(errs, /business\.social\.tiktok must be an https address/);
+  assert.match(errs, /business\.social\.myspace is not a known network/);
+});

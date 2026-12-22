@@ -1,6 +1,6 @@
 {
   "name": "site-starter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Site starter: Site Studio assembles each new local-business site from this.",
   "scripts": {
@@ -17,6 +17,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "16.4.6",
     "nodemailer": "^10.3.1",
     "react": "19.3.1",

@@ -2,7 +2,7 @@
 
 export type BlockId =
   | 'service-areas' | 'reviews' | 'faq' | 'financing' | 'emergency' | 'gallery'
-  | 'brands' | 'specials' | 'plans' | 'careers' | 'announcement';
+  | 'brands' | 'specials' | 'plans' | 'careers' | 'announcement' | 'blog';
 
 export type Service = {
   slug: string; name: string; short: string; intro: string;
@@ -11,6 +11,8 @@ export type Service = {
 export type Area = { slug: string; name: string; intro?: string };
 export type Review = { name: string; date?: string; source: string; text: string; topic?: string; stars?: number };
 export type Need = { label: string; urgent?: boolean };
+/** A blog post. body is Markdown (lib/markdown.mjs); a post with a future date stays hidden until that day. */
+export type Post = { slug: string; title: string; date: string; description: string; body: string; image?: string | null; imageAlt?: string };
 
 export type Look = {
   header: 'bar' | 'simple' | 'centered';
@@ -43,6 +45,8 @@ export type Content = {
     logo?: string | null; googleReviewsUrl?: string | null;
     /** Owner-confirmed: estimates are free. Unlocks the "free estimate" wording. */
     freeEstimates?: boolean;
+    /** The business's own social profiles (https addresses), shown in the footer and given to Google. Keys: lib/blocks.mjs SOCIAL. */
+    social?: Partial<Record<'facebook' | 'instagram' | 'tiktok' | 'youtube' | 'x' | 'pinterest' | 'linkedin' | 'threads' | 'bluesky' | 'nextdoor', string>>;
   };
   seo: {
     title: string; description: string;
@@ -66,6 +70,7 @@ export type Content = {
   gallery?: { src: string; alt: string; caption?: string }[];
   brands?: { name: string; note?: string }[];
   specials?: { title: string; body?: string; ends: string; terms?: string }[];
+  posts?: Post[];
   plans?: { name: string; price?: string | null; includes: string[]; note?: string }[];
   careers?: { intro: string; roles: { title: string; type?: string; body?: string }[]; applyEmail?: string | null };
   announcement?: { text: string; href?: string | null; ends: string };

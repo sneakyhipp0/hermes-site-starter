@@ -7,8 +7,12 @@ It also works on its own, by hand.
 
 - One content file (`content/site.json`) holds the business, services, service areas and theme; pages, menus,
   sitemap and structured data come from it.
-- 11 optional blocks: service areas, reviews, FAQ, financing, emergency service, gallery, brands, specials,
-  maintenance plans, careers and an announcement bar. A new site keeps only the blocks it lists.
+- 12 optional blocks: service areas, reviews, FAQ, financing, emergency service, gallery, brands, specials,
+  maintenance plans, careers, an announcement bar and a blog ("Tips and news": posts in Markdown, shown on their
+  date). A new site keeps only the blocks it lists.
+- Social profile links (`business.social`) in the footer and the structured data.
+- Visitor counting with Vercel Web Analytics (no cookies), plus two events Site Studio reads: "Form sent" (only after
+  an email really went out) and "Call tap" (any phone link). Turn Web Analytics on in the Vercel project to collect them.
 - Ready-made looks (colors, fonts, layout) and random remixes, with undo.
 - A contact form that sends through Resend or Gmail/SMTP (set on the host), with a call/text/email fallback when
   neither is set up.
@@ -55,6 +59,10 @@ Set these on the host (for example Vercel → Settings → Environment Variables
 - Gmail / SMTP: `SMTP_USER`, `SMTP_PASS` (a Gmail app password) and optionally `SMTP_FROM`.
 
 Without either, the form shows a call / text / email fallback instead of failing.
+
+`/api/contact/check` lets Site Studio check, once a day, that the form's email login still works (it logs in and
+straight out; nothing is sent). It answers only requests carrying the site's own check key (`STUDIO_CHECK_TOKEN` on the
+host); to anyone else it is a missing page.
 
 ## License
 

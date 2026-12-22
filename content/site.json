@@ -10,7 +10,8 @@
     "specials",
     "plans",
     "careers",
-    "announcement"
+    "announcement",
+    "blog"
   ],
   "theme": {
     "fonts": "jakarta-inter",
@@ -45,7 +46,11 @@
     "hours": "24/7",
     "logo": null,
     "googleReviewsUrl": null,
-    "freeEstimates": true
+    "freeEstimates": true,
+    "social": {
+      "facebook": "https://www.facebook.com/demo.harborline",
+      "instagram": "https://www.instagram.com/demo.harborline/"
+    }
   },
   "seo": {
     "title": "Harborline Plumbing | 24/7 Plumber in Bayview",
@@ -329,6 +334,22 @@
     "href": null,
     "ends": "2099-12-31"
   },
+  "posts": [
+    {
+      "slug": "demo-winter-pipe-tips",
+      "title": "Demo: 4 ways to keep pipes safe on a cold night",
+      "date": "2026-12-01",
+      "description": "Demo post for the starter: simple steps before a cold snap.",
+      "body": "Cold nights are rare here, but when they come, a few minutes of care can save a burst pipe.\n\n## Before the cold night\n\n- Let a faucet drip on outside walls.\n- Open cabinet doors under sinks so warm air reaches the pipes.\n- Disconnect garden hoses.\n\n## If a pipe freezes\n\n1. Turn off the water at the main valve.\n2. Warm the pipe slowly with a hair dryer, never an open flame.\n3. [Call us](/contact) if you see a crack or a leak.\n\n**Demo text:** replace it with the business's own advice."
+    },
+    {
+      "slug": "demo-future-post",
+      "title": "Demo: a post dated in the future",
+      "date": "2099-01-01",
+      "description": "Hidden until its date, so it must not appear anywhere.",
+      "body": "This post is scheduled and must stay hidden."
+    }
+  ],
   "redirects": [
     [
       "/old-services-page",

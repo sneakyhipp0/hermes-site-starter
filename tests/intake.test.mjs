@@ -209,3 +209,10 @@ test('"Other": what the business does must be ordinary visible words', () => {
   for (const bad of ['​', '[[ASK: Windows and doors]]', 'Windows‮ and doors', ' - ', 'Windowsand doors']) assert.throws(() => specFromIntake({ ...pool, tradeLabel: bad }), /what the business does/i, JSON.stringify(bad));
   assert.doesNotThrow(() => specFromIntake({ ...pool, tradeLabel: 'Windows & doors' }));
 });
+
+test('social profiles from the brand check reach the business, only on each network\'s own site', () => {
+  const spec = specFromIntake({ ...base, social: { instagram: 'https://www.instagram.com/gulfcoastplumbing/', tiktok: 'https://evil.example/@x',
+    facebook: 'http://www.facebook.com/gulf', youtube: 'javascript:alert(1)', myspace: 'https://myspace.com/x' } }).spec;
+  assert.deepEqual(spec.business.social, { instagram: 'https://www.instagram.com/gulfcoastplumbing/' });
+  assert.equal(specFromIntake(base).spec.business.social, undefined);
+});

@@ -1,6 +1,6 @@
 // The one place pages read the business from. Edit content/site.json, not the pages.
 import raw from '@/content/site.json';
-import { DEFAULT_LOOK } from './blocks.mjs';
+import { DEFAULT_LOOK, SOCIAL } from './blocks.mjs';
 import { ASK_RE, activeContent, askSection, findAsks, pendingDrafts } from './content-check.mjs';
 import type { Metadata } from 'next';
 import type { BlockId, Content, Look } from './types';
@@ -54,6 +54,10 @@ export const look = { ...DEFAULT_LOOK, ...(content.theme.look ?? {}) } as Look;
 
 const digits = business.phoneE164.replace(/[^\d+]/g, '');
 export const phoneHref = `tel:${digits}`;
+/** The business's social profiles as [label, address], in the order of lib/blocks.mjs SOCIAL. */
+export const socialLinks = (): [string, string][] => Object.entries(SOCIAL)
+  .filter(([k]) => typeof business.social?.[k as keyof NonNullable<typeof business.social>] === 'string')
+  .map(([k, [label]]) => [label, business.social![k as keyof NonNullable<typeof business.social>] as string]);
 export const smsHref = business.textable === true ? `sms:${digits}` : null;
 /** "call or text" only when the owner confirmed texting. */
 export const reach = smsHref ? 'call or text' : 'call';
@@ -65,9 +69,14 @@ export const licenseText = business.license ? `${business.license.label} ${busin
 
 /** YYYY-MM-DD for "today" (pages rebuild hourly, so expired items drop off on their own). */
 export const today = () => new Date().toISOString().slice(0, 10);
+/** "2026-12-22" -> "December 22, 2026". */
+export const fmtDate = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 export const activeSpecials = () => (has('specials') ? (content.specials ?? []).filter(s => s.ends >= today()) : []);
 export const activeAnnouncement = () =>
   has('announcement') && content.announcement && content.announcement.ends >= today() ? content.announcement : null;
+/** Blog posts whose date has come, newest first (pages rebuild hourly, so a dated post appears on its day). */
+export const publishedPosts = () => (has('blog') ? [...(content.posts ?? [])].filter(p => p.date <= today()).sort((a, b) => b.date.localeCompare(a.date)) : []);
 export const openRoles = () => (has('careers') ? content.careers?.roles ?? [] : []);
 
 export type NavItem = { href: string; label: string };
@@ -99,6 +108,7 @@ export function companyNav(): NavItem[] {
     has('service-areas') && { href: '/service-areas', label: 'Service Area' },
     has('faq') && { href: '/faq', label: 'FAQ' },
     has('careers') && openRoles().length > 0 && { href: '/careers', label: 'Careers' },
+    has('blog') && publishedPosts().length > 0 && { href: '/blog', label: 'Tips and news' },
     { href: '/contact', label: 'Contact' },
     { href: '/privacy', label: 'Privacy' },
   ];
@@ -118,6 +128,7 @@ export function allPaths(): string[] {
     ...(has('specials') && activeSpecials().length > 0 ? ['/specials'] : []),
     ...(has('plans') ? ['/maintenance-plans'] : []),
     ...(has('careers') && openRoles().length > 0 ? ['/careers'] : []),
+    ...(publishedPosts().length > 0 ? ['/blog', ...publishedPosts().map(p => `/blog/${p.slug}`)] : []),
   ];
 }
 

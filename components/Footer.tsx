@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { business, callLabel, companyNav, content, emailHref, has, licenseText, phoneHref, smsHref, textLabel } from '@/lib/site';
+import { business, callLabel, companyNav, content, emailHref, has, licenseText, phoneHref, smsHref, socialLinks, textLabel } from '@/lib/site';
 import { Chat, Phone } from './Icons';
 import Logo from './Logo';
 
@@ -35,6 +35,11 @@ export default function Footer() {
           </p>
           <p className="mt-4 text-sm">{b.hours === '24/7' ? `Open 24/7 · ${callLabel}` : b.hours}</p>
           <p className="mt-2 text-sm"><a className="inline-flex min-h-[44px] items-center break-all underline-offset-2 hover:text-white hover:underline" href={emailHref}>{b.email}</a></p>
+          {socialLinks().length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-x-4 text-sm" aria-label="Follow us">
+              {socialLinks().map(([label, url]) => <li key={label}><a className="inline-flex min-h-[44px] items-center underline-offset-2 hover:text-white hover:underline" href={url} rel="noopener noreferrer me">{label}</a></li>)}
+            </ul>
+          )}
         </div>
       </div>
       <div className="border-t border-white/10">
